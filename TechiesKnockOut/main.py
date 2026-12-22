@@ -82,7 +82,7 @@ class Player(pygame.sprite.Sprite):
         self.vy = 0
         self.speed = 220
         self.mana = 100
-        self.last_mine_time = 0
+        self.last_mine_time = -3000
         self.controls = controls # Dictionary of keys
         self.bar_color = color_bar
         self.mine_list = []
