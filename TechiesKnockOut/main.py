@@ -130,6 +130,9 @@ class Player(pygame.sprite.Sprite):
         if input_x == -1 and input_y ==-1:
             self.image = self.imageleftup
         self.image.set_colorkey(WHITE)
+#        if input_x != 0 or input_y != 0:
+#            walk_sound.play()
+        
 
         
         self.rect.x += input_x * self.speed  * dt 
@@ -180,6 +183,7 @@ class Player(pygame.sprite.Sprite):
     def mine(self):
         now = pygame.time.get_ticks()
         if now - self.last_mine_time >= 3000:
+            load_sound.play()
             mine = Mine(self.rect.centerx,self.rect.centery)
             all_sprites.add(mine)
             self.mine_list.append(mine)
@@ -187,6 +191,7 @@ class Player(pygame.sprite.Sprite):
 
     def detonate(self):
         if len(self.mine_list) > 0:
+            exp_sound.play()
             self.mine_list[-1].detonate()
             empujar_jugadores(self.mine_list[-1],jugadores,150)
             self.mine_list.remove(self.mine_list[-1])
@@ -290,6 +295,10 @@ for i in range(26):
     img.set_colorkey(WHITE)
     #img_scale = pygame.transform.scale(img, (70,70))
     explosion_anim.append(img)
+
+exp_sound = pygame.mixer.Sound("sound/exp.wav")
+walk_sound = pygame.mixer.Sound("sound/walk.wav")
+load_sound = pygame.mixer.Sound("sound/load.wav")
 
 
 all_sprites = pygame.sprite.Group()
